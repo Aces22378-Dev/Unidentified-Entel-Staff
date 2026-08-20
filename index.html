@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unidentified Entel</title>
+  <link id="favicon" rel="icon" type="image/png" href="https://i.ibb.co/35m6Mjjs/Unidentified-Entel-Logo.png">
+  <style>
+    :root {
+      /* Default Theme: Original (Unidentified Entel) */
+      --bg-color: #0d0d0d;
+      --secondary-bg: #141414;
+      --card-bg: #181818;
+      --elevated-bg: #222222;
+      --text-primary: #f5f5f5;
+      --text-secondary: #cccccc;
+      --text-muted: #888888;
+      --accent-primary: #e50914;
+      --accent-secondary: #ffcc00;
+      --accent-dim: #b20710;
+      --border-color: #2a2a2a;
+      --tile-size: 180px;
+    }
+
+    body.reduce-motion * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Themes */
+    body.theme-original {
+      --bg-color: #0d0d0d;
+      --secondary-bg: #141414;
+      --card-bg: #181818;
+      --elevated-bg: #222222;
+      --text-primary: #f5f5f5;
+      --text-secondary: #cccccc;
+      --text-muted: #888888;
+      --accent-primary: #e50914;
+      --accent-secondary: #ffcc00;
+      --accent-dim: #b20710;
+      --border-color: #2a2a2a;
+    }
+
+    body.theme-coolmint {
+      --bg-color: #191b18;
+      --secondary-bg: #1f2320;
+      --card-bg: #1e231d;
+      --elevated-bg: #262b24;
+      --text-primary: #e8f5e9;
+      --text-secondary: #b2c9b4;
+      --text-muted: #7a9b7c;
+      --accent-primary: #86f38c;
+      --accent-secondary: #86f38c;
+      --accent-dim: #5cb86a;
+      --border-color: #2e3b2e;
+    }
+
+    body.theme-midnight {
+      --bg-color: #0d1117;
+      --secondary-bg: #161b22;
+      --card-bg: #161b22;
+      --elevated-bg: #21262d;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --text-muted: #6e7681;
+      --accent-primary: #60a5fa;
+      --accent-secondary: #60a5fa;
+      --accent-dim: #3b82f6;
+      --border-color: #30363d;
+    }
+
+    body.theme-dusk {
+      --bg-color: #1a1525;
+      --secondary-bg: #1f1a2e;
+      --card-bg: #1f1a2e;
+      --elevated-bg: #26203a;
+      --text-primary: #ede9fe;
+      --text-secondary: #c4b5fd;
+      --text-muted: #8b83b5;
+      --accent-primary: #a78bfa;
+      --accent-secondary: #a78bfa;
+      --accent-dim: #7c3aed;
+      --border-color: #312a4d;
+    }
+
+    body.theme-ember {
+      --bg-color: #1a1208;
+      --secondary-bg: #201810;
+      --card-bg: #201810;
+      --elevated-bg: #2a1f12;
+      --text-primary: #fff7ed;
+      --text-secondary: #fed7aa;
+      --text-muted: #c2834a;
+      --accent-primary: #fb923c;
+      --accent-secondary: #fb923c;
+      --accent-dim: #ea580c;
+      --border-color: #3d2a12;
+    }
+
+    body.theme-rose {
+      --bg-color: #1c1018;
+      --secondary-bg: #221520;
+      --card-bg: #221520;
+      --elevated-bg: #2e1a28;
+      --text-primary: #fce7f3;
+      --text-secondary: #fbcfe8;
+      --text-muted: #c07a99;
+      --accent-primary: #f472b6;
+      --accent-secondary: #f472b6;
+      --accent-dim: #db2777;
+      --border-color: #3d1f33;
+    }
+
+    body.theme-nord {
+      --bg-color: #1a1f2e;
+      --secondary-bg: #1e2533;
+      --card-bg: #1e2533;
+      --elevated-bg: #252b3a;
+      --text-primary: #eceff4;
+      --text-secondary: #d8dee9;
+      --text-muted: #8d9baf;
+      --accent-primary: #88c0d0;
+      --accent-secondary: #88c0d0;
+      --accent-dim: #5e81ac;
+      --border-color: #2e3749;
+    }
+
+    body.theme-sand {
+      --bg-color: #1a1810;
+      --secondary-bg: #201e14;
+      --card-bg: #201e14;
+      --elevated-bg: #28241a;
+      --text-primary: #fef9ef;
+      --text-secondary: #e8d5a0;
+      --text-muted: #b5966a;
+      --accent-primary: #d4a853;
+      --accent-secondary: #d4a853;
+      --accent-dim: #b8860b;
+      --border-color: #3a3318;
+    }
+
+    body.theme-sakura {
+      --bg-color: #1a0f1a;
+      --secondary-bg: #201420;
+      --card-bg: #201420;
+      --elevated-bg: #2a1c2a;
+      --text-primary: #fdf2f8;
+      --text-secondary: #f9a8d4;
+      --text-muted: #c07090;
+      --accent-primary: #e879a0;
+      --accent-secondary: #e879a0;
+      --accent-dim: #be185d;
+      --border-color: #3d1f3a;
+    }
+
+    body.theme-bw {
+      --bg-color: #000000;
+      --secondary-bg: #0d0d0d;
+      --card-bg: #0d0d0d;
+      --elevated-bg: #1a1a1a;
+      --text-primary: #ffffff;
+      --text-secondary: #cccccc;
+      --text-muted: #888888;
+      --accent-primary: #ffffff;
+      --accent-secondary: #ffffff;
+      --accent-dim: #cccccc;
+      --border-color: #333333;
+    }
+
+    body.theme-white {
+      --bg-color: #f5f5f5;
+      --secondary-bg: #ebebeb;
+      --card-bg: #ebebeb;
+      --elevated-bg: #ffffff;
+      --text-primary: #111111;
+      --text-secondary: #444444;
+      --text-muted: #777777;
+      --accent-primary: #111111;
+      --accent-secondary: #111111;
+      --accent-dim: #444444;
+      --border-color: #cccccc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; transition: background-color 0.2s, color 0.2s; }
+
+    header {
+      background-color: var(--secondary-bg);
+      border-bottom: 3px solid var(--accent-primary);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: padding 0.2s ease, background-color 0.2s, border-color 0.2s;
+    }
+    header.compact { padding: 4px 16px; }
+
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-primary); }
+    .brand img { height: 42px; width: auto; }
+    header.compact .brand img { height: 28px; }
+    .brand h1 { font-size: 1.4rem; font-weight: 800; color: var(--accent-secondary); text-transform: uppercase; }
+    header.compact .brand h1 { font-size: 1rem; }
+
+    .nav-controls { display: flex; align-items: center; gap: 12px; }
+    .search-bar { padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--secondary-bg); color: var(--text-primary); outline: none; width: 200px; }
+    .search-bar::placeholder { color: var(--text-muted); }
+    .btn { background: var(--accent-primary); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: background-color 0.2s, opacity 0.2s; }
+    body.theme-coolmint .btn, body.theme-white .btn, body.theme-bw .btn { color: #000; }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-secondary { background: var(--elevated-bg); border: 1px solid var(--border-color); color: var(--text-primary); }
+    .btn-discord { background: #5865F2; color: #fff; text-decoration: none; }
+    .btn-discord:hover { background: #4752C4; }
+
+    /* Announcement Banner */
+    #announcementBanner {
+      display: none;
+      padding: 12px 24px;
+      text-align: center;
+      font-weight: 600;
+      color: #fff;
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(0,0,0,0.2);
+    }
+    #announcementBanner.active { display: block; }
+
+    main { flex: 1; max-width: 1400px; width: 100%; margin: 0 auto; padding: 24px; position: relative; }
+    .section-title { font-size: 1.5rem; margin-bottom: 20px; color: var(--accent-secondary); border-left: 4px solid var(--accent-primary); padding-left: 10px; }
+
+    #gamesSection.hidden, #staffSection.hidden { display: none; }
+    .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile-size), 1fr)); gap: 20px; }
+    .game-card { background: var(--card-bg); border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); cursor: pointer; display: flex; flex-direction: column; position: relative; transition: transform 0.2s, border-color 0.2s, background-color 0.2s; }
+    .game-card:hover { transform: translateY(-4px); border-color: var(--accent-primary); }
+    .game-card img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--secondary-bg); }
+    .game-info { padding: 10px; display: flex; flex-direction: column; flex: 1; }
+    .game-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
+    .game-author { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px; }
+
+    .staff-pick-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--accent-secondary);
+      color: #000;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    .game-stats { font-size: 0.75rem; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; }
+    .stat-plays { display: flex; align-items: center; gap: 4px; }
+    .like-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 600; padding: 2px 6px; border-radius: 4px; transition: background-color 0.2s, color 0.2s; }
+    .like-btn:hover { background: var(--elevated-bg); color: #ff4757; }
+    .like-btn.liked { color: #ff4757; }
+
+    /* Settings & Staff Panels */
+    .settings-panel, .staff-panel { display: none; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; max-width: 800px; margin: 0 auto; }
+    .settings-panel.active, .staff-panel.active { display: block; }
+    .settings-nav-tabs { display: flex; gap: 8px; border-bottom: 2px solid var(--border-color); margin-bottom: 20px; overflow-x: auto; }
+    .tab-btn { background: transparent; border: none; color: var(--text-muted); padding: 10px 14px; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; }
+    .tab-btn.active { color: var(--accent-secondary); border-bottom-color: var(--accent-primary); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .staff-tab-content { display: none; }
+    .staff-tab-content.active { display: block; }
+
+    .setting-group { background: var(--secondary-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .setting-group h3 { font-size: 1.1rem; color: var(--accent-secondary); margin-bottom: 6px; }
+    .setting-group p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
+    .setting-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 12px; }
+    .setting-row label { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+    .setting-row input[type="text"], .setting-row select, .setting-row textarea { padding: 8px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--elevated-bg); color: var(--text-primary); width: 100%; }
+
+    .switch { position: relative; display: inline-block; width: 44px; height: 22px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--border-color); transition: .3s; border-radius: 22px; }
+    .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: var(--text-primary); transition: .3s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--accent-primary); }
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    #quickExitBtn { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: none; background: var(--accent-primary); color: #fff; width: 48px; height: 48px; border-radius: 50%; border: none; font-weight: bold; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+
+    .game-modal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.95); z-index: 1000; flex-direction: column; }
+    .game-modal.active { display: flex; }
+    .modal-header { background: var(--secondary-bg); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--accent-primary); }
+    .iframe-wrapper { flex: 1; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+    .iframe-wrapper iframe { border: none; transform-origin: center center; width: 100%; height: 100%; }
+
+    /* Terms Modal Specifics */
+    .terms-modal-content {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      max-width: 650px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 24px;
+      border-radius: 12px;
+      color: var(--text-primary);
+    }
+    .terms-body { margin-top: 16px; line-height: 1.6; text-align: left; }
+    .terms-body h3 { margin-top: 18px; margin-bottom: 6px; color: var(--accent-secondary); font-size: 1.1rem; }
+    .terms-body p { margin-bottom: 12px; font-size: 0.95rem; color: var(--text-secondary); }
+    .terms-date { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    .featured-section { margin-bottom: 34px; }
+    .featured-section .section-title { margin-bottom: 16px; }
+    .empty-message { color: var(--text-secondary); text-align: center; padding: 16px; margin: 0 0 20px; }
+
+    /* Lockdown Overlay */
+    #lockdownScreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-color);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+    #lockdownScreen.active { display: flex; }
+  
+    .featured-section{margin:0 0 28px}.featured-hero{display:grid;grid-template-columns:minmax(180px,320px) 1fr;gap:22px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:12px;overflow:hidden;margin-bottom:28px}.featured-hero img{width:100%;height:100%;min-height:220px;object-fit:cover}.featured-hero-info{padding:22px;display:flex;flex-direction:column;justify-content:center}.featured-hero-info h2{margin:0 0 8px}.featured-hero-info p{color:var(--text-secondary);line-height:1.5}.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.game-tag{display:inline-flex;padding:3px 8px;border-radius:999px;background:var(--elevated-bg);border:1px solid var(--border-color);font-size:.75rem;color:var(--text-secondary)}.homepage-filterbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px;padding:12px;background:var(--secondary-bg);border:1px solid var(--border-color);border-radius:10px}.homepage-filterbar select,.homepage-filterbar input{min-width:150px}.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat-box{padding:16px;background:var(--elevated-bg);border:1px solid var(--border-color);border-radius:10px}.stat-box strong{display:block;font-size:1.45rem;margin-top:5px}.staff-game-editor{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}.staff-game-editor select{min-width:130px}.staff-tag-input{width:100%}@media(max-width:700px){.featured-hero{grid-template-columns:1fr}.featured-hero img{max-height:260px}}
+
+  </style>
+</head>
+<body class="theme-original">
+
+  <button id="quickExitBtn" title="Quick Exit" onclick="triggerPanic()">✕</button>
+
+  <!-- Lockdown Screen -->
+  <div id="lockdownScreen">
+    <h1 style="color:var(--accent-primary); font-size: 2.5rem; margin-bottom: 16px;">Site Temporarily Unavailable</h1>
+    <p style="color:var(--text-secondary); max-width: 500px; line-height: 1.5;" id="lockdownMessageText">The staff has temporarily locked access to this website. Please check back later.</p>
+  </div>
+
+  <div id="announcementBanner"></div>
+
+  <header id="mainHeader">
+    <a href="#" class="brand" onclick="showSection('games')">
+      <img src="https://i.ibb.co/35m6Mjjs/Unidentified-Entel-Logo.png" alt="Unidentified Entel Logo">
+      <h1>Unidentified Entel</h1>
+    </a>
+    <div class="nav-controls">
+      <input type="text" id="searchInput" class="search-bar" placeholder="Search..." oninput="filterGames()">
+      <button class="btn btn-secondary" onclick="openTermsModal()">📜 Terms</button>
+      <button class="btn btn-secondary" onclick="openStaffPortal()">🛡️ Staff</button>
+      <a href="https://discord.gg" target="_blank" class="btn btn-discord">
+        <svg width="18" height="18" viewBox="0 0 127.14 96.36" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,121.78,29.1,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36,40.3,42.45,40.3C48.92,40.3,54,46,53.9,53,53.9,60,48.92,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5.08-12.7,11.44-12.7C91.17,40.3,96.25,46,96.15,53,96.15,60,91.17,65.69,84.69,65.69Z"/></svg>
+        Discord
+      </a>
+      <button class="btn btn-secondary" onclick="toggleSettings()">⚙️ Settings</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="gamesSection">
+      <section id="featuredGameSpotlight" class="featured-section" style="display:none"></section>
+      <section id="topGamesSpotlight" class="featured-section"><h2 class="section-title">Top 5 Games</h2><div class="game-grid" id="topGamesGrid"></div></section>
+      <section id="staffPicksSpotlight" class="featured-section"><h2 class="section-title">Staff Picks</h2><div class="game-grid" id="staffPicksGrid"></div><p id="noStaffPicksMessage" class="empty-message" style="display:none">No staff picks yet.</p></section>
+      <section id="recentlyPlayedSpotlight" class="featured-section"><h2 class="section-title">Recently Played</h2><div class="game-grid" id="recentlyPlayedGrid"></div></section>
+      <section id="mostLikedSpotlight" class="featured-section"><h2 class="section-title">Most Liked</h2><div class="game-grid" id="mostLikedGrid"></div></section>
+      <div class="homepage-filterbar"><select id="categoryFilter" onchange="applyEnhancedFilters()"><option value="all">All Categories</option><option>Arcade</option><option>Action</option><option>Puzzle</option><option>Racing</option><option>Strategy</option><option>Sports</option><option>Adventure</option><option>Platformer</option><option>Multiplayer</option><option>Other</option></select><select id="tagFilter" onchange="applyEnhancedFilters()"><option value="all">All Tags</option><option>Staff Pick</option><option>Trending</option><option>New</option><option>Recommended</option></select><select id="enhancedSort" onchange="applyEnhancedFilters()"><option value="default">Default Order</option><option value="plays">Most Played</option><option value="likes">Most Liked</option><option value="az">A–Z</option></select></div>
+      <h2 class="section-title">All Games</h2>
+      <div class="game-grid" id="gameGrid"></div>
+    </div>
+
+    <!-- Staff Control Portal -->
+    <div id="staffSection" class="staff-panel">
+      <h2 class="section-title">🛡️ Staff Control Center</h2>
+
+      <div class="settings-nav-tabs" role="tablist" aria-label="Staff Control Center tabs">
+        <button class="tab-btn staff-tab-btn active" onclick="switchStaffTab(event, 'staffTabHome')">Home</button>
+        <button class="tab-btn staff-tab-btn" onclick="switchStaffTab(event, 'staffTabGames')">Games</button>
+        <button class="tab-btn staff-tab-btn" onclick="switchStaffTab(event, 'staffTabHomepage')">Homepage</button>
+        <button class="tab-btn staff-tab-btn" onclick="switchStaffTab(event, 'staffTabStats')">Stats</button>
+        <button class="tab-btn staff-tab-btn" onclick="switchStaffTab(event, 'staffTabSync')">Sync</button>
+      </div>
+
+      <div id="staffTabHome" class="staff-tab-content active">
+        <div class="setting-group">
+          <h3>Announcement Banner</h3>
+          <p>Broadcast a customized message to all site visitors with your chosen theme color.</p>
+          <div class="setting-row">
+            <label>Enable Banner:</label>
+            <label class="switch"><input type="checkbox" id="staffAnnouncementToggle" onchange="updateStaffConfig()"><span class="slider"></span></label>
+          </div>
+          <div class="setting-row" style="flex-direction: column; align-items: stretch; margin-top: 10px;">
+            <label>Announcement Text:</label>
+            <textarea id="staffAnnouncementText" rows="2" placeholder="Type announcement here..." oninput="updateStaffConfig()"></textarea>
+          </div>
+          <div class="setting-row" style="margin-top: 10px;">
+            <label for="staffBannerColor">Banner Background Color:</label>
+            <input type="color" id="staffBannerColor" value="#e50914" onchange="updateStaffConfig()">
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Site Access & Lockdown</h3>
+          <p>Temporarily shut down or restrict access to the normal website. The Staff version remains accessible.</p>
+          <div class="setting-row">
+            <label>Lockdown Mode (Maintenance):</label>
+            <label class="switch"><input type="checkbox" id="staffLockdownToggle" onchange="updateStaffConfig()"><span class="slider"></span></label>
+          </div>
+          <div class="setting-row" style="flex-direction: column; align-items: stretch; margin-top: 10px;">
+            <label>Lockdown Reason Message:</label>
+            <textarea id="staffLockdownMsg" rows="2" oninput="updateStaffConfig()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div id="staffTabGames" class="staff-tab-content">
+        <div class="setting-group">
+          <h3>Manage Staff Picks</h3>
+          <p>Select which games get highlighted with a special Staff Pick badge.</p>
+          <div id="staffGameListContainer" style="max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px;"></div>
+        </div>
+        <div class="setting-group">
+          <h3>Game Categories & Tags</h3>
+          <p>Categories are optional. New games are automatically treated as New for 2 days, so you don't need to manage that tag manually.</p>
+          <div id="enhancedGameEditor" style="display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto"></div>
+        </div>
+      </div>
+
+      <div id="staffTabHomepage" class="staff-tab-content">
+        <div class="setting-group">
+          <h3>Homepage Manager</h3>
+          <p>Choose the featured game. Top 5, Most Liked, Recently Played, and New Games are automatic.</p>
+          <div class="setting-row"><label>Featured Game:</label><select id="featuredGameSelect" onchange="saveHomepageSettings()"></select></div>
+          <div class="setting-row"><label>Top 5 Mode:</label><select id="topFiveMode" onchange="saveHomepageSettings()"><option value="auto">Automatic — Most Played</option><option value="manual">Manual</option></select></div>
+        </div>
+        <div class="setting-group">
+          <h3>Automatic Homepage Sections</h3>
+          <p>These sections update automatically from game activity and dates:</p>
+          <ul style="color:var(--text-secondary);line-height:1.8;margin:8px 0 0 20px;">
+            <li>New Games — first 2 days after a game is added</li>
+            <li>Top 5 Games — most played</li>
+            <li>Most Liked — highest likes</li>
+            <li>Recently Played — latest activity</li>
+            <li>Trending — recent activity</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="staffTabStats" class="staff-tab-content">
+        <div class="setting-group">
+          <h3>Dashboard</h3>
+          <div class="stat-grid"><div class="stat-box">Games<strong id="dashGames">0</strong></div><div class="stat-box">Total Plays<strong id="dashPlays">0</strong></div><div class="stat-box">Total Likes<strong id="dashLikes">0</strong></div><div class="stat-box">Top Game<strong id="dashTop">—</strong></div><div class="stat-box">Most Liked<strong id="dashLiked">—</strong></div></div>
+        </div>
+        <div class="setting-group">
+          <h3>Game Statistics</h3>
+          <p>Reset the displayed play and like counts for every game back to zero.</p>
+          <button class="btn" style="background:#e50914; color:#fff;" onclick="resetGameStats()">Reset All Game Plays & Likes</button>
+        </div>
+      </div>
+
+      <div id="staffTabSync" class="staff-tab-content">
+        <div class="setting-group"><h3>Shared Backend Sync</h3><p>Optional REST backend for syncing statistics, homepage settings, picks, and announcements across devices. Leave disabled for local-only mode.</p><div class="setting-row"><label>Enable:</label><label class="switch"><input type="checkbox" id="backendEnabled"><span class="slider"></span></label></div><div class="setting-row"><label>API Base URL:</label><input id="backendEndpoint" type="url" placeholder="https://your-api.example.com"></div><div class="setting-row"><label>Staff Write Token:</label><input id="backendToken" type="password" placeholder="Optional bearer token"></div><div class="setting-row"><label>Poll Seconds:</label><input id="backendPoll" type="number" min="5" value="15" style="max-width:120px"></div><button class="btn" onclick="configureBackend()">Save & Test Sync</button></div>
+      </div>
+
+      <div style="margin-top: 20px; text-align: right;">
+        <button class="btn" onclick="showSection('games')">Close Staff Panel</button>
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="settingsSection" class="settings-panel">
+      <h2 class="section-title">⚙️ Settings</h2>
+
+      <div class="settings-nav-tabs">
+        <button class="tab-btn active" onclick="switchTab(event, 'tabAppearance')">Appearance</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tabPrivacy')">Privacy & Security</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tabDisplay')">Display</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tabGameplay')">Gameplay</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tabData')">Data</button>
+      </div>
+
+      <!-- Appearance Tab -->
+      <div id="tabAppearance" class="tab-content active">
+        <div class="setting-group">
+          <h3>Color Theme</h3>
+          <div class="setting-row">
+            <label for="themeSelect">Select Theme:</label>
+            <select id="themeSelect" onchange="updateSetting('theme', this.value)">
+              <option value="original">Unidentified Entel (Original)</option>
+              <option value="coolmint">Mint Green</option>
+              <option value="midnight">Midnight</option>
+              <option value="dusk">Dusk</option>
+              <option value="ember">Ember</option>
+              <option value="rose">Rose</option>
+              <option value="nord">Nord</option>
+              <option value="sand">Sand</option>
+              <option value="sakura">Sakura</option>
+              <option value="bw">Black & White (Dark)</option>
+              <option value="white">White (Light)</option>
+              <option value="custom">Custom Accent Color</option>
+            </select>
+          </div>
+          <div class="setting-row" id="customColorRow" style="display:none;">
+            <label for="customColorPicker">Custom Accent Color:</label>
+            <input type="color" id="customColorPicker" value="#e50914" onchange="updateSetting('customColor', this.value)">
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Performance</h3>
+          <div class="setting-row">
+            <label for="performanceSelect">Quality Mode:</label>
+            <select id="performanceSelect" onchange="updateSetting('performance', this.value)">
+              <option value="full">Full Quality</option>
+              <option value="balanced">Balanced</option>
+              <option value="ultra-low">Ultra Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Visual Toggles</h3>
+          <div class="setting-row">
+            <label>Show Play Count on Tiles</label>
+            <label class="switch"><input type="checkbox" id="showPlaysToggle" onchange="updateSetting('showPlays', this.checked)"><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <label>Show Likes on Tiles</label>
+            <label class="switch"><input type="checkbox" id="showLikesToggle" onchange="updateSetting('showLikes', this.checked)"><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <label>Compact Header</label>
+            <label class="switch"><input type="checkbox" id="compactHeaderToggle" onchange="updateSetting('compactHeader', this.checked)"><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <label>Reduce Motion</label>
+            <label class="switch"><input type="checkbox" id="reduceMotionToggle" onchange="updateSetting('reduceMotion', this.checked)"><span class="slider"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy & Security Tab -->
+      <div id="tabPrivacy" class="tab-content">
+        <div class="setting-group">
+          <h3>Tab Disguise</h3>
+          <p>Blend tab titles/icons with school applications.</p>
+          <div class="setting-row">
+            <label for="tabPreset">Presets:</label>
+            <select id="tabPreset" onchange="applyTabPreset(this.value)">
+              <option value="default">Default (Unidentified Entel)</option>
+              <option value="google">Google Search</option>
+              <option value="drive">Google Drive</option>
+              <option value="classroom">Google Classroom</option>
+              <option value="canvas">Canvas LMS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Panic Button</h3>
+          <p>Press key combo to instantly redirect tab (click input and press keys).</p>
+          <div class="setting-row">
+            <label>Trigger Hotkey:</label>
+            <input type="text" id="panicKeyInput" readonly placeholder="Not set" onclick="capturePanicKey(event)">
+          </div>
+          <div class="setting-row">
+            <label>Panic Redirect URL:</label>
+            <input type="text" id="panicUrlInput" value="https://google.com" onchange="updateSetting('panicUrl', this.value)">
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Quick-Exit Button</h3>
+          <div class="setting-row">
+            <label>Show Quick-Exit Button on Screen</label>
+            <label class="switch"><input type="checkbox" id="quickExitToggle" onchange="updateSetting('quickExit', this.checked)"><span class="slider"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Display Tab -->
+      <div id="tabDisplay" class="tab-content">
+        <div class="setting-group">
+          <h3>Tile Display Options</h3>
+          <div class="setting-row">
+            <label for="tileSizeSelect">Tile Size:</label>
+            <select id="tileSizeSelect" onchange="updateSetting('tileSize', this.value)">
+              <option value="small">Small</option>
+              <option value="medium">Medium</option>
+              <option value="large">Large</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="sortOrderSelect">Sort Order:</label>
+            <select id="sortOrderSelect" onchange="updateSetting('sortOrder', this.value)">
+              <option value="default">Default</option>
+              <option value="az">A → Z</option>
+              <option value="za">Z → A</option>
+              <option value="liked">Most Liked</option>
+              <option value="played">Most Played</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Layout Options</h3>
+          <div class="setting-row">
+            <label>Mobile Mode</label>
+            <select id="mobileModeSelect" onchange="updateSetting('mobileMode', this.value)">
+              <option value="auto">Auto</option>
+              <option value="always">Always On</option>
+              <option value="never">Always Off</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gameplay Tab -->
+      <div id="tabGameplay" class="tab-content">
+        <div class="setting-group">
+          <h3>Game Controls & Safeguards</h3>
+          <div class="setting-row">
+            <label>Confirm Before Leaving Active Game</label>
+            <label class="switch"><input type="checkbox" id="confirmLeaveToggle" onchange="updateSetting('confirmLeave', this.checked)"><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <label>Mute Learning Videos by Default</label>
+            <label class="switch"><input type="checkbox" id="muteVideosToggle" onchange="updateSetting('muteVideos', this.checked)"><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <label for="gameZoomSelect">Game Viewport Zoom:</label>
+            <select id="gameZoomSelect" onchange="updateSetting('gameZoom', this.value)">
+              <option value="80%">80%</option>
+              <option value="90%">90%</option>
+              <option value="100%">100%</option>
+              <option value="110%">110%</option>
+              <option value="125%">125%</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Tab -->
+      <div id="tabData" class="tab-content">
+        <div class="setting-group">
+          <h3>Data Management</h3>
+          <p>Export or import your configuration, preferences, and play records.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn" onclick="exportData()">Export Data JSON</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('importFileInput').click()">Import Data JSON</button>
+            <input type="file" id="importFileInput" style="display:none" accept=".json" onchange="importData(event)">
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Reset Settings</h3>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-secondary" onclick="resetSettings()">Reset Settings to Defaults</button>
+            <button class="btn" style="background:#e50914; color:#fff;" onclick="resetAllData()">Reset All Data & Clear Storage</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; text-align: right;">
+        <button class="btn" onclick="showSection('games')">Close Settings</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Player Modal -->
+  <div id="gameModal" class="game-modal">
+    <div class="modal-header">
+      <span id="modalGameTitle" style="font-weight:700; color:var(--accent-secondary);">Playing Game</span>
+      <div>
+        <button class="btn btn-secondary" onclick="toggleFullscreen()">Fullscreen</button>
+        <button class="btn" onclick="closeGame()">Close ✖</button>
+      </div>
+    </div>
+    <div class="iframe-wrapper">
+      <iframe id="gameFrame" src="" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- Terms of Service Modal -->
+  <div id="termsModal" class="game-modal">
+    <div class="modal-header">
+      <span style="font-weight:700; color:var(--accent-secondary);">Terms of Service & Disclaimer</span>
+      <button class="btn" onclick="closeTermsModal()">Close ✖</button>
+    </div>
+    <div class="iframe-wrapper" style="padding: 20px;">
+      <div class="terms-modal-content">
+        <div class="terms-body">
+          <p class="terms-date"><strong>Last Updated:</strong> August 19, 2026</p>
+          
+          <h3>1. General Use</h3>
+          <p>This site is provided for entertainment and educational purposes only. Users are expected to use the website responsibly and in accordance with local laws.</p>
+          
+          <h3>2. Intellectual Property & Third-Party Content</h3>
+          <p>All games, images, titles, trademarks, and associated assets displayed on this site belong to their respective original creators or developers. Unidentified Entel does not claim ownership of third-party games hosted, embedded, or linked on this site.</p>
+          
+          <h3>3. Limitation of Liability & "As-Is" Provision</h3>
+          <p>This website and all contents are provided on an "as is" and "as available" basis. Under no circumstances shall Unidentified Entel be held liable for any direct, indirect, or incidental damages resulting from your use of this site.</p>
+          
+          <h3>4. External Links</h3>
+          <p>This site may frame or link to external websites that are not operated or controlled by us. We are not responsible for the content or practices of any third-party sites.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let gamesData = [
+      { "id": "zooplop", "name": "Zooplop", "author": "Venturous Handelsbolag", "cover": "https://labgstore311.github.io/img/class-1.png", "url": "https://labgstore311.github.io/g50/class-1", "plays": 0, "likes": 0 },
+      { "id": "world-conquest", "name": "World Conquest", "author": "", "cover": "https://labgstore311.github.io/img/class-2.png", "url": "https://labgstore311.github.io/g50/class-2", "plays": 0, "likes": 0 },
+      { "id": "toaster-dash", "name": "Toaster Dash", "author": "", "cover": "https://labgstore311.github.io/img/class-3.png", "url": "https://labgstore311.github.io/g50/class-3", "plays": 0, "likes": 0 },
+      { "id": "tank-ball", "name": "Tank Ball: Monster Battle", "author": "", "cover": "https://labgstore311.github.io/img/class-4.png", "url": "https://labgstore311.github.io/g50/class-4", "plays": 0, "likes": 0 },
+      { "id": "sudoku-calendar", "name": "Sudoku Calendar", "author": "", "cover": "https://labgstore311.github.io/img/class-5.png", "url": "https://labgstore311.github.io/g50/class-5", "plays": 0, "likes": 0 },
+      { "id": "stickman-archero", "name": "Stickman Archero Fight", "author": "Noob vs Pro team", "cover": "https://labgstore311.github.io/img/class-6.png", "url": "https://labgstore311.github.io/g50/class-6", "plays": 0, "likes": 0 },
+      { "id": "space-thing", "name": "Space Thing", "author": "", "cover": "https://labgstore311.github.io/img/class-8.png", "url": "https://labgstore311.github.io/g50/class-8", "plays": 0, "likes": 0 },
+      { "id": "snake-solver", "name": "Snake Solver", "author": "", "cover": "https://labgstore311.github.io/img/class-9.png", "url": "https://labgstore311.github.io/g50/class-9", "plays": 0, "likes": 0 },
+      { "id": "ragdoll-hit", "name": "Ragdoll Hit", "author": "", "cover": "https://labgstore311.github.io/img/class-12.png", "url": "https://labgstore311.github.io/g50/class-12", "plays": 0, "likes": 0 },
+      { "id": "fruit-ninja", "name": "Fruit Ninja", "author": "", "cover": "https://labgstore311.github.io/img/class-22.png", "url": "https://labgstore311.github.io/g50/class-22", "plays": 0, "likes": 0 }
+    ];
+
+    // If staff previously reset statistics, keep all base game counts at zero after reload.
+    if (localStorage.getItem('udel_game_stats_reset') === 'true') {
+      gamesData.forEach(game => {
+        game.plays = 0;
+        game.likes = 0;
+      });
+    }
+
+    let userLikedGames = JSON.parse(localStorage.getItem('udel_liked_games')) || [];
+    let extraPlays = JSON.parse(localStorage.getItem('udel_extra_plays')) || {};
+    let staffPicks = JSON.parse(localStorage.getItem('udel_staff_picks')) || [];
+
+    const defaultStaffConfig = {
+      enabled: false,
+      text: "Welcome to Unidentified Entel! Check out our newest updates.",
+      color: "#e50914",
+      lockdown: false,
+      lockdownMsg: "The staff has temporarily locked access to this website. Please check back later."
+    };
+
+    let staffConfig = JSON.parse(localStorage.getItem('udel_staff_config')) || { ...defaultStaffConfig };
+
+    const defaultSettings = {
+      theme: 'original',
+      customColor: '#e50914',
+      performance: 'full',
+      showPlays: true,
+      showLikes: true,
+      compactHeader: false,
+      reduceMotion: false,
+      tabPreset: 'default',
+      panicKeyCombo: '',
+      panicUrl: 'https://google.com',
+      quickExit: false,
+      tileSize: 'medium',
+      sortOrder: 'default',
+      mobileMode: 'auto',
+      confirmLeave: false,
+      muteVideos: true,
+      gameZoom: '100%'
+    };
+
+    let settings = JSON.parse(localStorage.getItem('udel_settings')) || { ...defaultSettings };
+    let isGameActive = false;
+
+    function applyAllSettings() {
+      document.body.className = '';
+      if (settings.theme === 'custom') {
+        document.body.classList.add('theme-original');
+        document.documentElement.style.setProperty('--accent-primary', settings.customColor);
+        document.documentElement.style.setProperty('--accent-secondary', settings.customColor);
+        const colorRow = document.getElementById('customColorRow');
+        if (colorRow) colorRow.style.display = 'flex';
+      } else {
+        document.body.classList.add('theme-' + settings.theme);
+        document.documentElement.style.removeProperty('--accent-primary');
+        document.documentElement.style.removeProperty('--accent-secondary');
+        const colorRow = document.getElementById('customColorRow');
+        if (colorRow) colorRow.style.display = 'none';
+      }
+
+      const mainHeader = document.getElementById('mainHeader');
+      if (mainHeader) mainHeader.classList.toggle('compact', settings.compactHeader);
+      
+      document.body.classList.toggle('reduce-motion', settings.reduceMotion);
+      
+      const quickExitBtn = document.getElementById('quickExitBtn');
+      if (quickExitBtn) quickExitBtn.style.display = settings.quickExit ? 'block' : 'none';
+
+      const sizeMap = { small: '130px', medium: '180px', large: '230px' };
+      document.documentElement.style.setProperty('--tile-size', sizeMap[settings.tileSize] || '180px');
+
+      const iframe = document.getElementById('gameFrame');
+      if (iframe) {
+        const zoomVal = parseInt(settings.gameZoom) / 100;
+        iframe.style.transform = `scale(${zoomVal})`;
+        iframe.style.width = `${100 / zoomVal}%`;
+        iframe.style.height = `${100 / zoomVal}%`;
+      }
+
+      // Apply Announcement & Lockdown
+      const banner = document.getElementById('announcementBanner');
+      if (banner) {
+        if (staffConfig.enabled && staffConfig.text.trim() !== '') {
+          banner.textContent = staffConfig.text;
+          banner.style.backgroundColor = staffConfig.color;
+          banner.classList.add('active');
+        } else {
+          banner.classList.remove('active');
+        }
+      }
+
+      // Staff version: the public lockdown never blocks staff access.
+      // Keep the lockdown setting in staffConfig so the same data can still
+      // be exported/imported and used by the public version.
+      const lockdownScreen = document.getElementById('lockdownScreen');
+      if (lockdownScreen) {
+        lockdownScreen.classList.remove('active');
+      }
+
+      setInputValue('themeSelect', settings.theme);
+      setInputValue('customColorPicker', settings.customColor);
+      setInputValue('performanceSelect', settings.performance);
+      setCheckedValue('showPlaysToggle', settings.showPlays);
+      setCheckedValue('showLikesToggle', settings.showLikes);
+      setCheckedValue('compactHeaderToggle', settings.compactHeader);
+      setCheckedValue('reduceMotionToggle', settings.reduceMotion);
+      setInputValue('tabPreset', settings.tabPreset);
+      setInputValue('panicKeyInput', settings.panicKeyCombo || 'Not set');
+      setInputValue('panicUrlInput', settings.panicUrl);
+      setCheckedValue('quickExitToggle', settings.quickExit);
+      setInputValue('tileSizeSelect', settings.tileSize);
+      setInputValue('sortOrderSelect', settings.sortOrder);
+      setInputValue('mobileModeSelect', settings.mobileMode);
+      setCheckedValue('confirmLeaveToggle', settings.confirmLeave);
+      setCheckedValue('muteVideosToggle', settings.muteVideos);
+      setInputValue('gameZoomSelect', settings.gameZoom);
+
+      // Staff Portal inputs
+      setCheckedValue('staffAnnouncementToggle', staffConfig.enabled);
+      setInputValue('staffAnnouncementText', staffConfig.text);
+      setInputValue('staffBannerColor', staffConfig.color);
+      setCheckedValue('staffLockdownToggle', staffConfig.lockdown);
+      setInputValue('staffLockdownMsg', staffConfig.lockdownMsg);
+
+      applyTabPreset(settings.tabPreset);
+      filterGames();
+      renderStaffGameList();
+      if (typeof renderStaffEnhanced === 'function') { renderStaffEnhanced(); loadBackendUI(); }
+      renderHomepageExtras(); updateDashboard();
+    }
+
+    function setInputValue(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    }
+
+    function setCheckedValue(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.checked = val;
+    }
+
+    function updateSetting(key, value) {
+      settings[key] = value;
+      localStorage.setItem('udel_settings', JSON.stringify(settings));
+      applyAllSettings();
+    }
+
+    function openStaffPortal() {
+      const gamesSec = document.getElementById('gamesSection');
+      const settingsSec = document.getElementById('settingsSection');
+      const staffSec = document.getElementById('staffSection');
+      
+      if (gamesSec) gamesSec.classList.add('hidden');
+      if (settingsSec) settingsSec.classList.remove('active');
+      if (staffSec) staffSec.classList.add('active');
+      applyAllSettings();
+    }
+
+    function updateStaffConfig() {
+      staffConfig.enabled = document.getElementById('staffAnnouncementToggle').checked;
+      staffConfig.text = document.getElementById('staffAnnouncementText').value;
+      staffConfig.color = document.getElementById('staffBannerColor').value;
+      staffConfig.lockdown = document.getElementById('staffLockdownToggle').checked;
+      staffConfig.lockdownMsg = document.getElementById('staffLockdownMsg').value;
+      
+      localStorage.setItem('udel_staff_config', JSON.stringify(staffConfig));
+      applyAllSettings();
+    }
+
+    function resetGameStats() {
+      if (!confirm('Reset all game plays and likes to zero? This cannot be undone.')) return;
+
+      // Clear locally generated statistics.
+      userLikedGames = [];
+      extraPlays = {};
+      localStorage.setItem('udel_liked_games', JSON.stringify(userLikedGames));
+      localStorage.setItem('udel_extra_plays', JSON.stringify(extraPlays));
+
+      // Mark the built-in/base statistics as reset so the reset persists after reload.
+      localStorage.setItem('udel_game_stats_reset', 'true');
+      gamesData.forEach(game => {
+        game.plays = 0;
+        game.likes = 0;
+      });
+
+      renderStaffGameList();
+      filterGames();
+      alert('All game plays and likes have been reset to zero.');
+    }
+
+    function toggleStaffPick(gameId) {
+      const idx = staffPicks.indexOf(gameId);
+      if (idx === -1) {
+        staffPicks.push(gameId);
+      } else {
+        staffPicks.splice(idx, 1);
+      }
+      localStorage.setItem('udel_staff_picks', JSON.stringify(staffPicks));
+      renderStaffGameList();
+      filterGames(); renderHomepageExtras(); syncPush();
+    }
+
+    function renderStaffGameList() {
+      const container = document.getElementById('staffGameListContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      
+      gamesData.forEach(game => {
+        const isPicked = staffPicks.includes(game.id);
+        const row = document.createElement('div');
+        row.className = 'setting-row';
+        row.style.background = 'var(--elevated-bg)';
+        row.style.padding = '8px 12px';
+        row.style.borderRadius = '6px';
+        row.innerHTML = `
+          <span style="font-size: 0.9rem; font-weight: 600;">${game.name}</span>
+          <button class="btn ${isPicked ? '' : 'btn-secondary'}" style="padding: 4px 10px; font-size: 0.8rem;" onclick="toggleStaffPick('${game.id}')">
+            ${isPicked ? '★ Staff Pick' : '☆ Make Staff Pick'}
+          </button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function applyTabPreset(preset) {
+      settings.tabPreset = preset;
+      localStorage.setItem('udel_settings', JSON.stringify(settings));
+      
+      const icon = document.getElementById('favicon');
+      if (!icon) return;
+
+      if (preset === 'google') {
+        document.title = "Google";
+        icon.href = "https://www.google.com/favicon.ico";
+      } else if (preset === 'drive') {
+        document.title = "My Drive - Google Drive";
+        icon.href = "https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png";
+      } else if (preset === 'classroom') {
+        document.title = "Classes";
+        icon.href = "https://ssl.gstatic.com/classroom/favicon.png";
+      } else if (preset === 'canvas') {
+        document.title = "Dashboard";
+        icon.href = "https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e80f0773d0.ico";
+      } else {
+        document.title = "Unidentified Entel";
+        icon.href = "https://i.ibb.co/35m6Mjjs/Unidentified-Entel-Logo.png";
+      }
+    }
+
+    function capturePanicKey(e) {
+      const input = document.getElementById('panicKeyInput');
+      if (input) input.value = "Press key combo...";
+      
+      const keyHandler = (event) => {
+        event.preventDefault();
+        let combo = [];
+        if (event.ctrlKey) combo.push('Ctrl');
+        if (event.altKey) combo.push('Alt');
+        if (event.shiftKey) combo.push('Shift');
+        
+        const key = event.key.toUpperCase();
+        if (!['CONTROL', 'ALT', 'SHIFT'].includes(key)) {
+          combo.push(key);
+        }
+
+        const finalCombo = combo.join('+');
+        if (finalCombo === 'CTRL+W') {
+          alert('Ctrl+W is reserved by browser. Choose a different combination.');
+          if (input) input.value = settings.panicKeyCombo || 'Not set';
+        } else {
+          updateSetting('panicKeyCombo', finalCombo);
+        }
+        window.removeEventListener('keydown', keyHandler);
+      };
+      window.addEventListener('keydown', keyHandler);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!settings.panicKeyCombo) return;
+      let pressed = [];
+      if (e.ctrlKey) pressed.push('Ctrl');
+      if (e.altKey) pressed.push('Alt');
+      if (e.shiftKey) pressed.push('Shift');
+      const key = e.key.toUpperCase();
+      if (!['CONTROL', 'ALT', 'SHIFT'].includes(key)) pressed.push(key);
+
+      if (pressed.join('+') === settings.panicKeyCombo) {
+        triggerPanic();
+      }
+    });
+
+    function triggerPanic() {
+      const url = settings.panicUrl.startsWith('http') ? settings.panicUrl : 'https://' + settings.panicUrl;
+      window.location.href = url;
+    }
+
+    function toggleLike(gameId, event) {
+      event.stopPropagation();
+      const index = userLikedGames.indexOf(gameId);
+      if (index === -1) userLikedGames.push(gameId); else userLikedGames.splice(index, 1);
+      localStorage.setItem('udel_liked_games', JSON.stringify(userLikedGames));
+      renderHomepageExtras(); updateDashboard(); filterGames(); syncPush();
+    }
+
+    function openGame(game) {
+      extraPlays[game.id] = (extraPlays[game.id] || 0) + 1;
+      localStorage.setItem('udel_extra_plays', JSON.stringify(extraPlays));
+      recordRecentlyPlayed(game.id); updateDashboard(); syncPush();
+      const modal = document.getElementById('gameModal');
+      const frame = document.getElementById('gameFrame');
+      const title = document.getElementById('modalGameTitle');
+      if (title) title.textContent = 'Playing ' + game.name;
+      if (frame) frame.src = game.url;
+      if (modal) modal.classList.add('active');
+      isGameActive = true; filterGames();
+    }
+
+    function closeGame() {
+      if (settings.confirmLeave && isGameActive) {
+        if (!confirm("Are you sure you want to leave the active game?")) return;
+      }
+      const modal = document.getElementById('gameModal');
+      const frame = document.getElementById('gameFrame');
+      if (frame) frame.src = '';
+      if (modal) modal.classList.remove('active');
+      isGameActive = false;
+    }
+
+    function openTermsModal() {
+      const modal = document.getElementById('termsModal');
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeTermsModal() {
+      const modal = document.getElementById('termsModal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function toggleFullscreen() {
+      const frame = document.getElementById('gameFrame');
+      if (!frame) return;
+      if (!document.fullscreenElement) {
+        if (frame.requestFullscreen) frame.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    function createGameCard(game) {
+      const card = document.createElement('div');
+      card.className = 'game-card';
+      card.onclick = () => openGame(game);
+
+      const author = (game.author && game.author.trim() !== '') ? game.author : 'Unknown Author';
+      const isLiked = userLikedGames.includes(game.id);
+      const isStaffPick = staffPicks.includes(game.id);
+      const currentLikes = (game.likes || 0) + (isLiked ? 1 : 0);
+      const addedPlays = Number(extraPlays[game.id]) || 0;
+      const currentPlays = (game.plays || 0) + addedPlays;
+
+      let playsHtml = settings.showPlays ? `<span class="stat-plays">▶ ${currentPlays.toLocaleString()}</span>` : `<span></span>`;
+      let likesHtml = settings.showLikes ? `
+        <button class="like-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${game.id}', event)" title="${isLiked ? 'Unlike' : 'Like'}">
+          ${isLiked ? '♥' : '♡'} ${currentLikes.toLocaleString()}
+        </button>
+      ` : '';
+
+      let badgeHtml = isStaffPick ? `<div class="staff-pick-badge">Staff Pick</div>` : '';
+
+      card.innerHTML = `
+        ${badgeHtml}
+        <img src="${game.cover}" alt="${game.name}" loading="lazy">
+        <div class="game-info">
+          <div class="game-title">${game.name}</div>
+          <div class="game-author">by ${author}</div>
+          <div class="game-stats">
+            ${playsHtml}
+            ${likesHtml}
+          </div>
+        </div>
+      `;
+      return card;
+    }
+
+    function renderGameGrid(data, gridId) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      grid.innerHTML = '';
+      data.forEach(game => grid.appendChild(createGameCard(game)));
+    }
+
+    function renderFeaturedGames() {
+      // Top 5 is based on total plays (base plays + locally added plays).
+      const topFive = [...gamesData]
+        .sort((a, b) => {
+          const playsA = (a.plays || 0) + (Number(extraPlays[a.id]) || 0);
+          const playsB = (b.plays || 0) + (Number(extraPlays[b.id]) || 0);
+          if (playsB !== playsA) return playsB - playsA;
+          return a.name.localeCompare(b.name);
+        })
+        .slice(0, 5);
+
+      renderGameGrid(topFive, 'topGamesGrid');
+
+      const pickedGames = gamesData.filter(game => staffPicks.includes(game.id));
+      renderGameGrid(pickedGames, 'staffPicksGrid');
+
+      const noPicksMessage = document.getElementById('noStaffPicksMessage');
+      if (noPicksMessage) noPicksMessage.style.display = pickedGames.length ? 'none' : 'block';
+    }
+
+    function renderGames(data) {
+      renderGameGrid(data, 'gameGrid');
+      renderFeaturedGames();
+    }
+
+    function filterGames() {
+      const searchInput = document.getElementById('searchInput');
+      const query = searchInput ? searchInput.value.toLowerCase() : '';
+      let list = gamesData.filter(g => g.name.toLowerCase().includes(query) || g.author.toLowerCase().includes(query));
+
+      if (settings.sortOrder === 'default') {
+        list.sort((a, b) => {
+          const aPick = staffPicks.includes(a.id) ? 1 : 0;
+          const bPick = staffPicks.includes(b.id) ? 1 : 0;
+          return bPick - aPick;
+        });
+      } else if (settings.sortOrder === 'az') {
+        list.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (settings.sortOrder === 'za') {
+        list.sort((a, b) => b.name.localeCompare(a.name));
+      } else if (settings.sortOrder === 'liked') {
+        list.sort((a, b) => {
+          const likesA = (a.likes || 0) + (userLikedGames.includes(a.id) ? 1 : 0);
+          const likesB = (b.likes || 0) + (userLikedGames.includes(b.id) ? 1 : 0);
+          return likesB - likesA;
+        });
+      } else if (settings.sortOrder === 'played') {
+        list.sort((a, b) => {
+          const playsA = (a.plays || 0) + (Number(extraPlays[a.id]) || 0);
+          const playsB = (b.plays || 0) + (Number(extraPlays[b.id]) || 0);
+          return playsB - playsA;
+        });
+      }
+
+      renderGames(list);
+    }
+
+    function showSection(section) {
+      const gamesSection = document.getElementById('gamesSection');
+      const settingsSection = document.getElementById('settingsSection');
+      const staffSection = document.getElementById('staffSection');
+      
+      if (gamesSection) gamesSection.classList.remove('hidden');
+      if (settingsSection) settingsSection.classList.remove('active');
+      if (staffSection) staffSection.classList.remove('active');
+    }
+
+    function toggleSettings() {
+      const settingsPanel = document.getElementById('settingsSection');
+      const gamesSection = document.getElementById('gamesSection');
+      const staffSection = document.getElementById('staffSection');
+      if (!settingsPanel || !gamesSection) return;
+      
+      const isActive = settingsPanel.classList.contains('active');
+      if (isActive) {
+        settingsPanel.classList.remove('active');
+        gamesSection.classList.remove('hidden');
+      } else {
+        if (staffSection) staffSection.classList.remove('active');
+        settingsPanel.classList.add('active');
+        gamesSection.classList.add('hidden');
+      }
+    }
+
+    function switchStaffTab(evt, tabId) {
+      const tabs = document.querySelectorAll('.staff-tab-content');
+      tabs.forEach(t => t.classList.remove('active'));
+      const buttons = document.querySelectorAll('.staff-tab-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) targetTab.classList.add('active');
+      if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
+    }
+
+    function switchTab(evt, tabId) {
+      const tabs = document.querySelectorAll('.tab-content');
+      tabs.forEach(t => t.classList.remove('active'));
+      
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) targetTab.classList.add('active');
+      if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
+    }
+
+    function exportData() {
+      const exportPayload = { settings, userLikedGames, extraPlays, staffPicks, staffConfig };
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportPayload, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "unidentified_entel_backup.json");
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          if (imported.settings) localStorage.setItem('udel_settings', JSON.stringify(imported.settings));
+          if (imported.userLikedGames) localStorage.setItem('udel_liked_games', JSON.stringify(imported.userLikedGames));
+          if (imported.extraPlays) localStorage.setItem('udel_extra_plays', JSON.stringify(imported.extraPlays));
+          if (imported.staffPicks) localStorage.setItem('udel_staff_picks', JSON.stringify(imported.staffPicks));
+          if (imported.staffConfig) localStorage.setItem('udel_staff_config', JSON.stringify(imported.staffConfig));
+          location.reload();
+        } catch (err) {
+          alert('Invalid JSON file format.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetSettings() {
+      if (confirm("Reset all settings to defaults?")) {
+        localStorage.setItem('udel_settings', JSON.stringify(defaultSettings));
+        settings = { ...defaultSettings };
+        applyAllSettings();
+      }
+    }
+
+    function resetAllData() {
+      if (confirm("Clear all stored settings, likes, play counters, and staff configurations?")) {
+        localStorage.removeItem('udel_settings');
+        localStorage.removeItem('udel_liked_games');
+        localStorage.removeItem('udel_extra_plays');
+        localStorage.removeItem('udel_game_stats_reset');
+        localStorage.removeItem('udel_staff_picks');
+        localStorage.removeItem('udel_staff_config');
+        location.reload();
+      }
+    }
+
+
+    window.addEventListener('storage', (event) => {
+      if (!['udel_liked_games','udel_extra_plays','udel_staff_picks','udel_staff_config','udel_enhanced_state'].includes(event.key)) return;
+      userLikedGames = JSON.parse(localStorage.getItem('udel_liked_games')) || [];
+      extraPlays = JSON.parse(localStorage.getItem('udel_extra_plays')) || {};
+      staffPicks = JSON.parse(localStorage.getItem('udel_staff_picks')) || [];
+      staffConfig = JSON.parse(localStorage.getItem('udel_staff_config')) || { ...defaultStaffConfig };
+      applyAllSettings();
+      if (typeof filterGames === 'function') filterGames();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyAllSettings();
+      renderHomepageExtras(); updateDashboard();
+      if (typeof renderStaffEnhanced === 'function') { renderStaffEnhanced(); loadBackendUI(); }
+      if (enhancedState.backend.enabled && enhancedState.backend.endpoint) { syncPull(); clearInterval(syncTimer); syncTimer=setInterval(syncPull, Math.max(5, enhancedState.backend.pollSeconds||15)*1000); }
+    });
+  
+    // --- Enhanced shared homepage state ---
+    const ENHANCED_DEFAULTS = {
+      featuredGameId: '',
+      topFiveMode: 'auto',
+      staffTags: {},
+      categories: {},
+      recentlyPlayed: [],
+      backend: { enabled: false, endpoint: '', token: '', pollSeconds: 15 }
+    };
+    let enhancedState = JSON.parse(localStorage.getItem('udel_enhanced_state') || 'null') || JSON.parse(JSON.stringify(ENHANCED_DEFAULTS));
+    enhancedState = Object.assign(JSON.parse(JSON.stringify(ENHANCED_DEFAULTS)), enhancedState);
+    enhancedState.backend = Object.assign({}, ENHANCED_DEFAULTS.backend, enhancedState.backend || {});
+    const CATEGORY_OPTIONS = ['Arcade','Action','Puzzle','Racing','Strategy','Sports','Adventure','Platformer','Multiplayer','Other'];
+    const TAG_OPTIONS = ['Staff Pick','Trending','New','Recommended'];
+
+    function saveEnhancedState(shouldSync=true){
+      localStorage.setItem('udel_enhanced_state', JSON.stringify(enhancedState));
+      if(shouldSync) syncPush();
+    }
+    function currentPlays(game){ return (game.plays||0) + (Number(extraPlays[game.id])||0); }
+    function currentLikes(game){ return (game.likes||0) + (userLikedGames.includes(game.id)?1:0); }
+    function categoryOf(game){ return enhancedState.categories[game.id] || 'Other'; }
+    function tagsOf(game){ return enhancedState.staffTags[game.id] || []; }
+    function recordRecentlyPlayed(id){
+      enhancedState.recentlyPlayed = [id, ...(enhancedState.recentlyPlayed||[]).filter(x=>x!==id)].slice(0,10);
+      saveEnhancedState();
+      renderHomepageExtras();
+    }
+    function renderCardInto(game, grid){
+      const card=createGameCard(game); grid.appendChild(card);
+    }
+    function renderSimpleGrid(data,id){
+      const grid=document.getElementById(id); if(!grid)return;
+      grid.innerHTML=''; data.forEach(g=>renderCardInto(g,grid));
+    }
+    function createGameCard(game){
+      const card=document.createElement('div'); card.className='game-card'; card.onclick=()=>openGame(game);
+      const author=(game.author&&game.author.trim())?game.author:'Unknown Author';
+      const liked=userLikedGames.includes(game.id); const likes=currentLikes(game), plays=currentPlays(game);
+      const tags=tagsOf(game);
+      card.innerHTML=`<img src="${game.cover}" alt="${game.name}" loading="lazy"><div class="game-info"><div class="game-title">${game.name}</div><div class="game-author">by ${author}</div>${tags.length?`<div class="tag-row">${tags.map(t=>`<span class="game-tag">${t}</span>`).join('')}</div>`:''}<div class="game-stats">${settings.showPlays?`<span class="stat-plays">▶ ${plays.toLocaleString()}</span>`:'<span></span>'}${settings.showLikes?`<button class="like-btn ${liked?'liked':''}" onclick="toggleLike('${game.id}', event)">${liked?'♥':'♡'} ${likes.toLocaleString()}</button>`:''}</div></div>`;
+      return card;
+    }
+    function renderHomepageExtras(){
+      const featured=document.getElementById('featuredGameSpotlight');
+      const heroGame=gamesData.find(g=>g.id===enhancedState.featuredGameId);
+      if(featured){
+        featured.style.display=heroGame?'block':'none';
+        if(heroGame){
+          const likes=currentLikes(heroGame), plays=currentPlays(heroGame);
+          featured.innerHTML=`<h2 class="section-title">Featured Game</h2><div class="featured-hero"><img src="${heroGame.cover}" alt="${heroGame.name}"><div class="featured-hero-info"><div class="game-tag">Staff Featured</div><h2>${heroGame.name}</h2><p>by ${(heroGame.author&&heroGame.author.trim())?heroGame.author:'Unknown Author'}</p><p>${plays.toLocaleString()} plays · ${likes.toLocaleString()} likes</p><button class="btn" onclick="openGameById('${heroGame.id}')">Play Now</button></div></div>`;
+        }
+      }
+      const recent=(enhancedState.recentlyPlayed||[]).map(id=>gamesData.find(g=>g.id===id)).filter(Boolean).slice(0,5);
+      const recentSec=document.getElementById('recentlyPlayedSpotlight'); if(recentSec){recentSec.style.display=recent.length?'block':'none';renderSimpleGrid(recent,'recentlyPlayedGrid');}
+      const liked=[...gamesData].sort((a,b)=>currentLikes(b)-currentLikes(a)).slice(0,5);
+      const likedSec=document.getElementById('mostLikedSpotlight'); if(likedSec){likedSec.style.display=liked.length?'block':'none';renderSimpleGrid(liked,'mostLikedGrid');}
+      const top=[...gamesData].sort((a,b)=>currentPlays(b)-currentPlays(a)).slice(0,5);
+      const topGrid=document.getElementById('topGamesGrid'); if(topGrid){renderSimpleGrid(top,'topGamesGrid');}
+    }
+    function openGameById(id){const g=gamesData.find(x=>x.id===id); if(g)openGame(g);}
+    function applyEnhancedFilters(){
+      const cat=(document.getElementById('categoryFilter')||{}).value||'all';
+      const tag=(document.getElementById('tagFilter')||{}).value||'all';
+      const sort=(document.getElementById('enhancedSort')||{}).value||'default';
+      let list=gamesData.filter(g=>cat==='all'||categoryOf(g)===cat).filter(g=>tag==='all'||tagsOf(g).includes(tag));
+      if(sort==='plays')list.sort((a,b)=>currentPlays(b)-currentPlays(a));
+      else if(sort==='likes')list.sort((a,b)=>currentLikes(b)-currentLikes(a));
+      else if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
+      renderGames(list); renderHomepageExtras();
+    }
+    function saveHomepageSettings(){
+      const featured=document.getElementById('featuredGameSelect');
+      const mode=document.getElementById('topFiveMode');
+      if(featured) enhancedState.featuredGameId=featured.value;
+      if(mode) enhancedState.topFiveMode=mode.value;
+      saveEnhancedState(); renderHomepageExtras();
+    }
+    function setGameCategory(id,val){enhancedState.categories[id]=val;saveEnhancedState(false);renderStaffGameList();renderHomepageExtras();}
+    function setGameTags(id,val){enhancedState.staffTags[id]=val.split(',').map(x=>x.trim()).filter(Boolean).slice(0,4);saveEnhancedState(false);renderStaffGameList();renderHomepageExtras();}
+    function renderStaffEnhanced(){
+      const fs=document.getElementById('featuredGameSelect'); if(fs){fs.innerHTML='<option value="">None</option>'+gamesData.map(g=>`<option value="${g.id}" ${enhancedState.featuredGameId===g.id?'selected':''}>${g.name}</option>`).join('');}
+      const tm=document.getElementById('topFiveMode'); if(tm)tm.value=enhancedState.topFiveMode;
+      const list=document.getElementById('enhancedGameEditor'); if(!list)return; list.innerHTML='';
+      gamesData.forEach(g=>{const row=document.createElement('div');row.className='setting-row staff-game-editor';row.innerHTML=`<strong>${g.name}</strong><select onchange="setGameCategory('${g.id}',this.value)">${CATEGORY_OPTIONS.map(c=>`<option ${categoryOf(g)===c?'selected':''}>${c}</option>`).join('')}</select><input class="staff-tag-input" value="${tagsOf(g).join(', ')}" placeholder="Tags: Staff Pick, New" onchange="setGameTags('${g.id}',this.value)">`;list.appendChild(row);});
+    }
+    function updateDashboard(){
+      const totalPlays=gamesData.reduce((n,g)=>n+currentPlays(g),0), totalLikes=gamesData.reduce((n,g)=>n+currentLikes(g),0);
+      const top=[...gamesData].sort((a,b)=>currentPlays(b)-currentPlays(a))[0]; const liked=[...gamesData].sort((a,b)=>currentLikes(b)-currentLikes(a))[0];
+      const el=id=>document.getElementById(id); if(el('dashGames'))el('dashGames').textContent=gamesData.length;if(el('dashPlays'))el('dashPlays').textContent=totalPlays.toLocaleString();if(el('dashLikes'))el('dashLikes').textContent=totalLikes.toLocaleString();if(el('dashTop'))el('dashTop').textContent=top?top.name:'—';if(el('dashLiked'))el('dashLiked').textContent=liked?liked.name:'—';
+    }
+
+    // Generic REST backend adapter. The site remains functional without it; when enabled,
+    // the configured endpoint becomes the shared source of truth for multiple devices.
+    let syncTimer=null;
+    async function syncPull(){
+      if(!enhancedState.backend.enabled||!enhancedState.backend.endpoint)return;
+      try{const r=await fetch(enhancedState.backend.endpoint.replace(/\/$/,'')+'/state',{cache:'no-store'});if(!r.ok)return;const data=await r.json();applySharedPayload(data,false);updateDashboard();renderHomepageExtras();filterGames();}catch(e){console.warn('Backend sync pull failed',e);}
+    }
+    async function syncPush(){
+      if(!enhancedState.backend.enabled||!enhancedState.backend.endpoint)return;
+      try{await fetch(enhancedState.backend.endpoint.replace(/\/$/,'')+'/state',{method:'PUT',headers:{'Content-Type':'application/json',...(enhancedState.backend.token?{'Authorization':'Bearer '+enhancedState.backend.token}:{})},body:JSON.stringify(sharedPayload())});}catch(e){console.warn('Backend sync push failed',e);}
+    }
+    function sharedPayload(){return {version:1,gameStats:Object.fromEntries(gamesData.map(g=>[g.id,{plays:currentPlays(g),likes:currentLikes(g)}])),featuredGameId:enhancedState.featuredGameId,topFiveMode:enhancedState.topFiveMode,staffTags:enhancedState.staffTags,categories:enhancedState.categories,recentlyPlayed:enhancedState.recentlyPlayed,staffPicks:staffPicks,staffConfig:staffConfig};}
+    function applySharedPayload(data,save=true){
+      if(!data)return; const stats=data.gameStats||{}; gamesData.forEach(g=>{if(stats[g.id]){g.plays=Number(stats[g.id].plays)||0;g.likes=Number(stats[g.id].likes)||0;extraPlays[g.id]=0;}});
+      if(Array.isArray(data.staffPicks))staffPicks=data.staffPicks;if(data.staffConfig)staffConfig=Object.assign({},staffConfig,data.staffConfig);if(data.featuredGameId!==undefined)enhancedState.featuredGameId=data.featuredGameId;if(data.topFiveMode)enhancedState.topFiveMode=data.topFiveMode;if(data.staffTags)enhancedState.staffTags=data.staffTags;if(data.categories)enhancedState.categories=data.categories;if(data.recentlyPlayed)enhancedState.recentlyPlayed=data.recentlyPlayed;
+      if(save){localStorage.setItem('udel_staff_picks',JSON.stringify(staffPicks));localStorage.setItem('udel_staff_config',JSON.stringify(staffConfig));saveEnhancedState(false);}
+    }
+    function configureBackend(){
+      const enabled=document.getElementById('backendEnabled'), endpoint=document.getElementById('backendEndpoint'), token=document.getElementById('backendToken'), poll=document.getElementById('backendPoll');
+      enhancedState.backend.enabled=!!enabled?.checked; enhancedState.backend.endpoint=endpoint?.value.trim()||''; enhancedState.backend.token=token?.value.trim()||''; enhancedState.backend.pollSeconds=Math.max(5,Number(poll?.value)||15); saveEnhancedState(false); syncPull(); clearInterval(syncTimer); if(enhancedState.backend.enabled&&enhancedState.backend.endpoint)syncTimer=setInterval(syncPull,enhancedState.backend.pollSeconds*1000);
+      alert(enhancedState.backend.enabled?'Shared backend sync enabled.':'Shared backend sync disabled.');
+    }
+    function loadBackendUI(){const b=enhancedState.backend;const e=document.getElementById('backendEnabled'),u=document.getElementById('backendEndpoint'),t=document.getElementById('backendToken'),p=document.getElementById('backendPoll');if(e)e.checked=!!b.enabled;if(u)u.value=b.endpoint||'';if(t)t.value=b.token||'';if(p)p.value=b.pollSeconds||15;}
+
+</script>
+</body>
+</html>
