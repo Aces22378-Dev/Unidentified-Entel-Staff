@@ -182,6 +182,22 @@
       --border-color: #cccccc;
     }
 
+    body.theme-sunset { --bg-color:#171018; --secondary-bg:#241526; --card-bg:#321b2b; --elevated-bg:#48233a; --text-primary:#fff4f0; --text-secondary:#e7c4bd; --text-muted:#a98078; --accent-primary:#ff7a59; --accent-secondary:#ffb36b; --accent-dim:#c9573d; --border-color:#633445; }
+    body.theme-forest { --bg-color:#0b1510; --secondary-bg:#102019; --card-bg:#152b20; --elevated-bg:#1d3829; --text-primary:#effff3; --text-secondary:#c2dfca; --text-muted:#789982; --accent-primary:#4ade80; --accent-secondary:#86efac; --accent-dim:#269b50; --border-color:#2c5a3d; }
+    body.theme-lavender { --bg-color:#14111d; --secondary-bg:#1d1729; --card-bg:#282038; --elevated-bg:#362b4a; --text-primary:#f8f2ff; --text-secondary:#d9c9ea; --text-muted:#9c89ad; --accent-primary:#c084fc; --accent-secondary:#e9d5ff; --accent-dim:#8b5cc7; --border-color:#4d3d64; }
+    body.theme-cherry { --bg-color:#170b10; --secondary-bg:#241019; --card-bg:#32151f; --elevated-bg:#451d2a; --text-primary:#fff2f5; --text-secondary:#e6c0ca; --text-muted:#a97b86; --accent-primary:#fb7185; --accent-secondary:#fda4af; --accent-dim:#bd3f53; --border-color:#63303e; }
+    body.theme-sky { --bg-color:#eef7ff; --secondary-bg:#dceeff; --card-bg:#ffffff; --elevated-bg:#e5f3ff; --text-primary:#102033; --text-secondary:#40566d; --text-muted:#70859a; --accent-primary:#38bdf8; --accent-secondary:#0ea5e9; --accent-dim:#1682b5; --border-color:#b8d9ed; }
+    body.theme-coffee { --bg-color:#17120e; --secondary-bg:#211913; --card-bg:#2d2119; --elevated-bg:#3b2b20; --text-primary:#fff6e8; --text-secondary:#ddc9b0; --text-muted:#9f8870; --accent-primary:#d6a15d; --accent-secondary:#f2c078; --accent-dim:#9c6b32; --border-color:#58402d; }
+    body.theme-slate { --bg-color:#0f1419; --secondary-bg:#151c23; --card-bg:#1c252e; --elevated-bg:#26323d; --text-primary:#f3f7fa; --text-secondary:#c2ccd5; --text-muted:#7f8d99; --accent-primary:#94a3b8; --accent-secondary:#cbd5e1; --accent-dim:#64748b; --border-color:#364552; }
+    body.theme-terminal { --bg-color:#050805; --secondary-bg:#091009; --card-bg:#0d170d; --elevated-bg:#122012; --text-primary:#d9ffd9; --text-secondary:#9ee89e; --text-muted:#5c9b5c; --accent-primary:#22c55e; --accent-secondary:#4ade80; --accent-dim:#16803c; --border-color:#1e4b2c; }
+
+    /* Special Themes */
+    body.theme-neon { --bg-color:#080b14; --secondary-bg:#0d1222; --card-bg:#11182b; --elevated-bg:#18233d; --text-primary:#f5f7ff; --text-secondary:#b7c2e6; --text-muted:#7582aa; --accent-primary:#00e5ff; --accent-secondary:#ff2bd6; --accent-dim:#009bb0; --border-color:#263657; }
+    body.theme-cyber { --bg-color:#090909; --secondary-bg:#101010; --card-bg:#151515; --elevated-bg:#202020; --text-primary:#f2f2f2; --text-secondary:#b8b8b8; --text-muted:#777; --accent-primary:#39ff14; --accent-secondary:#39ff14; --accent-dim:#1aa307; --border-color:#2d4a2d; }
+    body.theme-ocean { --bg-color:#07151d; --secondary-bg:#0b202b; --card-bg:#0e2936; --elevated-bg:#143847; --text-primary:#e9fbff; --text-secondary:#b5dce6; --text-muted:#719aa6; --accent-primary:#22d3ee; --accent-secondary:#67e8f9; --accent-dim:#0891b2; --border-color:#24505e; }
+    body.theme-retro { --bg-color:#17120b; --secondary-bg:#251b0f; --card-bg:#302313; --elevated-bg:#403019; --text-primary:#fff4d6; --text-secondary:#e6cfa0; --text-muted:#ad8f5d; --accent-primary:#ff8c00; --accent-secondary:#ffd166; --accent-dim:#c45f00; --border-color:#5a421e; }
+    body.theme-amoled { --bg-color:#000; --secondary-bg:#000; --card-bg:#050505; --elevated-bg:#0b0b0b; --text-primary:#fff; --text-secondary:#d0d0d0; --text-muted:#777; --accent-primary:#ff1744; --accent-secondary:#ff1744; --accent-dim:#b21030; --border-color:#1d1d1d; }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background-color: var(--bg-color); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; transition: background-color 0.2s, color 0.2s; }
 
@@ -488,21 +504,34 @@
         <div class="setting-group">
           <h3>Color Theme</h3>
           <div class="setting-row">
-            <label for="themeSelect">Select Theme:</label>
-            <select id="themeSelect" onchange="updateSetting('theme', this.value)">
-              <option value="original">Unidentified Entel (Original)</option>
-              <option value="coolmint">Mint Green</option>
-              <option value="midnight">Midnight</option>
-              <option value="dusk">Dusk</option>
-              <option value="ember">Ember</option>
-              <option value="rose">Rose</option>
-              <option value="nord">Nord</option>
-              <option value="sand">Sand</option>
-              <option value="sakura">Sakura</option>
-              <option value="bw">Black & White (Dark)</option>
-              <option value="white">White (Light)</option>
-              <option value="custom">Custom Accent Color</option>
-            </select>
+            <label>Select Theme:</label>
+            <div id="themeButtons" class="theme-buttons">
+              <button type="button" class="theme-btn" data-theme="original">Original</button>
+              <button type="button" class="theme-btn" data-theme="coolmint">Mint Green</button>
+              <button type="button" class="theme-btn" data-theme="midnight">Midnight</button>
+              <button type="button" class="theme-btn" data-theme="dusk">Dusk</button>
+              <button type="button" class="theme-btn" data-theme="ember">Ember</button>
+              <button type="button" class="theme-btn" data-theme="rose">Rose</button>
+              <button type="button" class="theme-btn" data-theme="nord">Nord</button>
+              <button type="button" class="theme-btn" data-theme="sand">Sand</button>
+              <button type="button" class="theme-btn" data-theme="sakura">Sakura</button>
+              <button type="button" class="theme-btn" data-theme="bw">Black & White</button>
+              <button type="button" class="theme-btn" data-theme="white">White</button>
+              <button type="button" class="theme-btn" data-theme="sunset">Sunset</button>
+              <button type="button" class="theme-btn" data-theme="forest">Forest</button>
+              <button type="button" class="theme-btn" data-theme="lavender">Lavender</button>
+              <button type="button" class="theme-btn" data-theme="cherry">Cherry</button>
+              <button type="button" class="theme-btn" data-theme="sky">Sky</button>
+              <button type="button" class="theme-btn" data-theme="coffee">Coffee</button>
+              <button type="button" class="theme-btn" data-theme="slate">Slate</button>
+              <button type="button" class="theme-btn" data-theme="terminal">Terminal</button>
+              <button type="button" class="theme-btn" data-theme="custom">Custom</button>
+              <button type="button" class="theme-btn" data-theme="neon">Neon</button>
+              <button type="button" class="theme-btn" data-theme="cyber">Cyber</button>
+              <button type="button" class="theme-btn" data-theme="ocean">Ocean</button>
+              <button type="button" class="theme-btn" data-theme="retro">Retro</button>
+              <button type="button" class="theme-btn" data-theme="amoled">AMOLED</button>
+            </div>
           </div>
           <div class="setting-row" id="customColorRow" style="display:none;">
             <label for="customColorPicker">Custom Accent Color:</label>
@@ -712,7 +741,24 @@
     </div>
   </div>
 
-  <script>
+  <!-- Cloudflare compatibility: keep the single-file app from being deferred/reordered by Rocket Loader. -->
+  <script data-cfasync="false">
+    window.__UE_CF_READY__ = true;
+  </script>
+  <script data-cfasync="false">
+    // Cloudflare/static-host hardening: storage failures should never stop the app.
+    const UEStorage = {
+      get(key, fallback = null) { try { return localStorage.getItem(key) ?? fallback; } catch (_) { return fallback; } },
+      set(key, value) { try { localStorage.setItem(key, value); } catch (_) {} },
+      remove(key) { try { localStorage.removeItem(key); } catch (_) {} }
+    };
+    window.addEventListener('error', (event) => {
+      console.warn('[Unidentified Entel] UI error:', event.error || event.message);
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+      console.warn('[Unidentified Entel] async error:', event.reason);
+    });
+
     let gamesData = [
       { "id": "zooplop", "name": "Zooplop", "author": "Venturous Handelsbolag", "cover": "https://labgstore311.github.io/img/class-1.png", "url": "https://labgstore311.github.io/g50/class-1", "plays": 0, "likes": 0 },
       { "id": "world-conquest", "name": "World Conquest", "author": "", "cover": "https://labgstore311.github.io/img/class-2.png", "url": "https://labgstore311.github.io/g50/class-2", "plays": 0, "likes": 0 },
@@ -826,7 +872,7 @@
         lockdownScreen.classList.remove('active');
       }
 
-      setInputValue('themeSelect', settings.theme);
+      renderThemeButtons();
       setInputValue('customColorPicker', settings.customColor);
       setInputValue('performanceSelect', settings.performance);
       setCheckedValue('showPlaysToggle', settings.showPlays);
@@ -856,6 +902,15 @@
       renderStaffGameList();
       if (typeof renderStaffEnhanced === 'function') { renderStaffEnhanced(); loadBackendUI(); }
       renderHomepageExtras(); updateDashboard();
+    }
+
+    function renderThemeButtons() {
+      const container = document.getElementById('themeButtons');
+      if (!container) return;
+      container.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.theme === settings.theme);
+        btn.onclick = () => updateSetting('theme', btn.dataset.theme);
+      });
     }
 
     function setInputValue(id, val) {
@@ -1390,11 +1445,15 @@
     let syncTimer=null;
     async function syncPull(){
       if(!enhancedState.backend.enabled||!enhancedState.backend.endpoint)return;
-      try{const r=await fetch(enhancedState.backend.endpoint.replace(/\/$/,'')+'/state',{cache:'no-store'});if(!r.ok)return;const data=await r.json();applySharedPayload(data,false);updateDashboard();renderHomepageExtras();filterGames();}catch(e){console.warn('Backend sync pull failed',e);}
+      const endpoint=enhancedState.backend.endpoint.replace(/\/$/,'');
+      if(!/^https?:\/\//i.test(endpoint)) return;
+      try{const r=await fetch(endpoint+'/state',{cache:'no-store',mode:'cors',credentials:'omit'});if(!r.ok)return;const data=await r.json();applySharedPayload(data,false);updateDashboard();renderHomepageExtras();filterGames();}catch(e){console.warn('Backend sync pull failed',e);}
     }
     async function syncPush(){
       if(!enhancedState.backend.enabled||!enhancedState.backend.endpoint)return;
-      try{await fetch(enhancedState.backend.endpoint.replace(/\/$/,'')+'/state',{method:'PUT',headers:{'Content-Type':'application/json',...(enhancedState.backend.token?{'Authorization':'Bearer '+enhancedState.backend.token}:{})},body:JSON.stringify(sharedPayload())});}catch(e){console.warn('Backend sync push failed',e);}
+      const endpoint=enhancedState.backend.endpoint.replace(/\/$/,'');
+      if(!/^https?:\/\//i.test(endpoint)) return;
+      try{await fetch(endpoint+'/state',{method:'PUT',headers:{'Content-Type':'application/json', 'Accept':'application/json',...(enhancedState.backend.token?{'Authorization':'Bearer '+enhancedState.backend.token}:{})},body:JSON.stringify(sharedPayload())});}catch(e){console.warn('Backend sync push failed',e);}
     }
     function sharedPayload(){return {version:1,gameStats:Object.fromEntries(gamesData.map(g=>[g.id,{plays:currentPlays(g),likes:currentLikes(g)}])),featuredGameId:enhancedState.featuredGameId,topFiveMode:enhancedState.topFiveMode,staffTags:enhancedState.staffTags,categories:enhancedState.categories,recentlyPlayed:enhancedState.recentlyPlayed,staffPicks:staffPicks,staffConfig:staffConfig};}
     function applySharedPayload(data,save=true){
@@ -1409,6 +1468,21 @@
     }
     function loadBackendUI(){const b=enhancedState.backend;const e=document.getElementById('backendEnabled'),u=document.getElementById('backendEndpoint'),t=document.getElementById('backendToken'),p=document.getElementById('backendPoll');if(e)e.checked=!!b.enabled;if(u)u.value=b.endpoint||'';if(t)t.value=b.token||'';if(p)p.value=b.pollSeconds||15;}
 
+
+    // Cloudflare-safe boot: if script execution is deferred by a host optimization,
+    // retry the initial UI render once the DOM is ready.
+    function cloudflareSafeBoot() {
+      try {
+        if (typeof applyAllSettings === 'function') applyAllSettings();
+        if (typeof filterGames === 'function') filterGames();
+        if (typeof renderHomepageExtras === 'function') renderHomepageExtras();
+        if (typeof updateDashboard === 'function') updateDashboard();
+      } catch (err) {
+        console.warn('[Unidentified Entel] boot retry failed:', err);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cloudflareSafeBoot, { once: true });
+    else setTimeout(cloudflareSafeBoot, 0);
 </script>
 </body>
 </html>
